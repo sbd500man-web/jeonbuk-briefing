@@ -1,0 +1,39 @@
+name: 매일 아침 전북 브리핑 갱신
+
+on:
+  schedule:
+    - cron: "30 23 * * *"   # 매일 08:30 KST (GitHub 예약 실행은 수십 분 늦어질 수 있음)
+  workflow_dispatch:         # Actions 탭에서 수동 실행
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-briefing
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install anthropic
+      - name: 보도자료 수집·요약
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TZ: Asia/Seoul
+        run: python scripts/collect.py
+      - name: 페이지 생성
+        run: python scripts/build.py
+      - name: 변경 사항 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "브리핑 갱신 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          git push

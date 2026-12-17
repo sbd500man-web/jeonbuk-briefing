@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전북 정책브리핑 모니터</title>
+<meta name="claude:search" content="정부 정책브리핑 보도자료 가운데 전북과 도내 14개 시군이 언급된 자료만 골라 정리한 주간 브리핑 페이지. 시군별 언급 지도와 날짜별 막대로 한눈에 보고, 스크롤하며 보도자료 카드를 훑다가 누르면 요약, 본문 속 키워드 문장, 첨부파일과 원문 링크를 볼 수 있다. 뉴스룸용 지역 보도자료 모니터링, 클리핑 보드와 비슷하다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eeef);--mute:light-dark(#5b6168,#9aa7ab);
+--rule:light-dark(#dfe3e6,#24343a);--teal:light-dark(#0b5d63,#4fb6bd);--tealbg:light-dark(#0b5d63,#0f3a3e);
+--soft:light-dark(#eef5f5,#132226);--hot:light-dark(#c2410c,#ff8a4c);--card:light-dark(#ffffff,#111b1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif KR",serif;font-weight:800;line-height:1.15;margin:0}
+a{color:var(--teal)}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--tealbg);color:#fff;padding-bottom:clamp(28px,4vw,48px)}
+header .kick{font-size:14px;opacity:.85;margin-bottom:10px}
+header h1{font-size:clamp(30px,4.6vw,50px);max-width:20ch}
+header .sub{margin:14px 0 0;font-size:17px;opacity:.9;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.fig{border-top:2px solid rgba(255,255,255,.5);padding-top:8px}
+.fig b{display:block;font:800 clamp(26px,3.4vw,40px)/1.1 "Noto Serif KR",serif}
+.fig span{font-size:14px;opacity:.85}
+@media(max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.viz{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:820px){.viz{grid-template-columns:minmax(0,1fr)}}
+.viz h2{font-size:22px;margin-bottom:6px}
+.note{color:var(--mute);font-size:14px;margin:0 0 14px}
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.map button{aspect-ratio:1.25;border:1px solid var(--rule);border-radius:6px;background:var(--soft);color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:8px 10px;text-align:left;min-height:56px}
+.map button b{font-size:15px;font-weight:600}
+.map button i{font-style:normal;font:800 clamp(18px,2.4vw,26px)/1 "Noto Serif KR",serif}
+.map button.on{outline:3px solid var(--hot);outline-offset:1px}
+.map button:focus-visible,.chip:focus-visible,.card:focus-visible,dialog button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.map .do{grid-column:4/6;grid-row:4;aspect-ratio:auto}
+.days{display:grid;gap:12px}
+.day{display:grid;grid-template-columns:5.2em minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:15px}
+.bar{display:flex;height:26px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar span{height:100%}
+.t1{background:var(--hot)}.t2{background:var(--teal)}.t3{background:light-dark(#a9c4c6,#3c5a5f)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:14px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.top{margin-top:26px}
+.top h3{font-size:17px;margin-bottom:8px}
+.top ol{margin:0;padding-left:1.3em}
+.top li{margin:4px 0}
+.top li button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:10px}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font:inherit;font-size:15px;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{font:inherit;font-size:16px;min-height:40px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--card);color:var(--ink);flex:1 1 180px}
+#cnt{font-size:14px;color:var(--mute);margin-left:auto}
+.sep{width:1px;height:24px;background:var(--rule)}
+.feed h2{font-size:clamp(22px,3vw,30px);padding:28px 0 10px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.feed h2 small{font:500 15px "IBM Plex Sans KR",sans-serif;color:var(--mute)}
+.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:18px 0;border-bottom:1px solid var(--rule);cursor:pointer;background:none;color:inherit;width:100%;text-align:left;font:inherit;border-inline:0;border-top:0}
+.card:hover .ttl{text-decoration:underline;text-underline-offset:4px}
+.meta{font-size:14px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;color:#fff}
+.ttl{font-size:18px;font-weight:600;line-height:1.4;margin:2px 0}
+.one{font-size:16px;color:var(--ink);margin:2px 0 0;max-width:72ch}
+.one::before{content:"전북 포인트 ";font-weight:600;color:var(--hot)}
+.regs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.regs span{font-size:13px;border:1px solid var(--rule);border-radius:4px;padding:1px 7px;color:var(--mute)}
+.side{text-align:right;font-size:13px;color:var(--mute);white-space:nowrap;align-self:center}
+.side b{display:block;font:800 22px/1 "Noto Serif KR",serif;color:var(--ink)}
+.card.c3{padding:10px 0;grid-template-columns:minmax(0,1fr)}
+.card.c3 .ttl{font-size:15px;font-weight:500}
+.card.c3 .one,.card.c3 .regs,.card.c3 .side{display:none}
+.empty{padding:40px 0;color:var(--mute)}
+footer{background:var(--soft);font-size:14px;color:var(--mute)}
+footer p{margin:6px 0;max-width:90ch}
+dialog{width:min(760px,100%);max-width:100%;max-height:100%;height:100%;margin:0 0 0 auto;border:0;padding:0;background:var(--bg);color:var(--ink);box-shadow:-10px 0 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(10,20,22,.45)}
+.dh{position:sticky;top:0;background:var(--tealbg);color:#fff;padding:16px max(4vw,16px) 18px;display:grid;gap:8px}
+.dh .row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.dh .meta{color:rgba(255,255,255,.85)}
+.dh h3{font-size:clamp(20px,3vw,26px)}
+.db{padding:6px max(4vw,16px) 40px}
+.db h4{font-size:16px;margin:24px 0 8px;font-weight:600;color:var(--teal)}
+.db ul{margin:0;padding-left:1.2em}.db li{margin:5px 0}
+.tm{font-weight:600;color:var(--ink)}
+.tms{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 16px;margin:0;font-size:15px}.tms dt{color:var(--mute)}.tms dd{margin:0;font-weight:600}
+.sn{border-left:3px solid var(--rule);padding:6px 12px;margin:8px 0;font-size:15px;color:var(--mute)}
+mark{background:light-dark(#ffe1cc,#5a2a10);color:var(--ink);padding:0 2px;border-radius:2px}
+.files a{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border:1px solid var(--rule);border-radius:6px;text-decoration:none;font-size:14px;margin-left:6px}
+.files li{list-style:none;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.files ul{padding:0}
+.files .fn{flex:1 1 260px;font-size:15px;overflow-wrap:anywhere}
+.dbtn{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:var(--hot);color:#fff;text-decoration:none;font-weight:600;margin-top:8px}
+.url{font-size:13px;color:var(--mute);overflow-wrap:anywhere;margin-top:6px}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:sl .18s ease-out}@keyframes sl{from{transform:translateX(30px);opacity:.6}}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="kick" id="kick">정부 정책브리핑 보도자료 · 전북 키워드 모니터</div>
+  <h1 id="headline">최근 정부 보도자료 중 전북 언급</h1>
+  <p class="sub" id="sub">korea.kr 보도자료 전체의 제목·본문을 '전북'과 도내 14개 시군 이름으로 검색해, 뜻이 다른 단어(무주택, 장수왕 등)를 걸러낸 결과입니다.</p>
+  <div class="figs" id="figs"></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap viz">
+  <div>
+   <h2>시군별 언급</h2>
+   <p class="note">보도자료 건수 기준. 누르면 해당 시군 자료만 봅니다.</p>
+   <div class="map" id="map"></div>
+  </div>
+  <div>
+   <h2>날짜별 흐름</h2>
+   <p class="note">전북 관련 자료 수, 비중별로 나눔.</p>
+   <div class="days" id="days"></div>
+   <div class="leg"><span><i class="t1"></i>전북이 주인공</span><span><i class="t2"></i>전북 포함(선정·수상·통계)</span><span><i class="t3"></i>이름만 등장</span></div>
+   <div class="top"><h3>먼저 볼 자료</h3><ol id="top"></ol></div>
+  </div>
+ </div>
+</section>
+
+<nav class="tools" aria-label="필터">
+ <div class="wrap">
+  <button class="chip" data-t="0" aria-pressed="true">전체</button>
+  <button class="chip" data-t="1" aria-pressed="false">주인공</button>
+  <button class="chip" data-t="2" aria-pressed="false">포함</button>
+  <button class="chip" data-t="3" aria-pressed="false">이름만</button>
+  <span class="sep"></span>
+  <input id="q" type="search" placeholder="제목·부처·내용 검색" aria-label="검색">
+  <button class="chip" id="clr" hidden>시군 필터 해제</button>
+  <span id="cnt"></span>
+ </div>
+</nav>
+
+<main class="band feed" style="padding-top:0">
+ <div class="wrap" id="feed"></div>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <p><b>갱신</b> 매일 아침 9시 전에 자동으로 정책브리핑(korea.kr) 보도자료 목록을 훑어, 새로 올라온 자료를 모두 열고 제목과 본문(문서뷰어 변환본)을 검색합니다. 본문 변환본이 없는 자료는 제목만 검색됩니다. 최근 7일치를 보여 주고, 이전 자료는 저장소의 data 폴더에 쌓입니다.</p>
+  <p><b>시각</b> 게시 = 정책브리핑에 올라온 시각. 보도 = 부처가 정한 보도시점(엠바고). 배포 = 부처가 기자단에 자료를 배포한 시각. 보도·배포 시각은 보도자료 머리글에서 읽은 값이라 일부 자료는 비어 있을 수 있습니다.</p>
+  <p><b>요약</b> 12월 14~17일 자료는 직접 읽고 정리했고, 그 뒤 자료는 Claude가 자동으로 요약·분류합니다(카드에 '자동 요약' 표시). 요약 키가 없을 때는 본문 발췌만 보여 줍니다('발췌' 표시). 보도 전에는 원문을 꼭 확인하세요.</p>
+  <p><b>키워드</b> 전북·전라북도, 전주·군산·익산·정읍·남원·김제·완주·진안·무주·장수·임실·순창·고창·부안. '무주택', '나무주사', '장수왕', '고창현(인명)', '정부안' 같은 오탐 18건은 제외했습니다.</p>
+  <p><b>분류</b> 주인공 = 전북 또는 도내 시군이 보도자료의 주제. 포함 = 선정·수상·통계 등으로 전북이 의미 있게 들어간 경우. 이름만 = 명단·표·연락처 수준 언급. 요약은 원문을 읽고 정리했으며, 수치는 보도자료 원문 그대로입니다.</p>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+ <div class="dh">
+  <div class="row"><div class="meta" id="dm"></div>
+   <div><button class="dbtn" id="prev" aria-label="이전 자료">이전</button> <button class="dbtn" id="next" aria-label="다음 자료">다음</button> <button class="dbtn" id="close">닫기</button></div></div>
+  <h3 id="dt"></h3>
+ </div>
+ <div class="db" id="db"></div>
+</dialog>
+
+<script>
+{
+const D=__DATA__;
+const META=__META__;
+const TOTAL=META.total;
+const RG=["전북","전주","군산","익산","정읍","남원","김제","완주","진안","무주","장수","임실","순창","고창","부안"];
+const POS={"군산":[1,1],"익산":[2,1],"완주":[3,1],"무주":[5,1],"부안":[1,2],"김제":[2,2],"전주":[3,2],"진안":[4,2],"고창":[1,3],"정읍":[2,3],"임실":[3,3],"장수":[4,3],"순창":[2,4],"남원":[3,4]};
+const TN={1:"주인공",2:"포함",3:"이름만"};
+const TC={1:"var(--hot)",2:"var(--teal)",3:"#7d9a9d"};
+const DAYS=META.days;
+const hm=p=>p&&p.length>15?p.slice(11,16):"";
+const SRC={ai:"자동 요약",auto:"발췌"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=i=>document.getElementById(i);
+const st={t:0,r:null,q:""};
+const cnt=r=>D.filter(d=>d.reg.includes(r)).length;
+const t1=D.filter(d=>d.tier==1).length;
+
+$("headline").textContent=`최근 ${DAYS.length}일 정부 보도자료 ${TOTAL}건 중 ${D.length}건이 전북을 언급했다`;
+$("kick").textContent=`정부 정책브리핑 보도자료 · 전북 키워드 모니터 · ${META.range} · ${META.updatedLabel} 갱신`;
+const ranked=RG.slice(1).map(r=>[r,cnt(r)]).sort((a,b)=>b[1]-a[1]);
+$("figs").innerHTML=[[TOTAL+"건","검토한 보도자료"],[D.length+"건","전북·시군 언급"],[t1+"건","전북이 주인공"],[ranked[0][0]+" "+ranked[0][1]+"건","가장 많이 나온 시군"]].map(([a,b])=>`<div class="fig"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
+
+const mx=Math.max(...RG.slice(1).map(cnt));
+const tile=(r,cls,style)=>{const n=cnt(r),a=.12+.88*n/mx;return `<button class="${cls}" data-r="${r}" style="${style};background:color-mix(in srgb,var(--teal) ${Math.round(Math.min(a,1)*100)}%,var(--soft));color:${a>.5?"#fff":"var(--ink)"}" aria-label="${r} ${n}건"><b>${r}</b><i>${n}</i></button>`};
+$("map").innerHTML=RG.slice(1).map(r=>tile(r,"",`grid-column:${POS[r][0]};grid-row:${POS[r][1]}`)).join("")+`<button class="do" data-r="전북" style="background:var(--ink);color:var(--bg)" aria-label="전북(도 단위) ${cnt("전북")}건"><b>전북(도 단위)</b><i>${cnt("전북")}</i></button>`;
+
+const dmax=Math.max(...DAYS.map(([d])=>D.filter(x=>x.date==d).length));
+$("days").innerHTML=DAYS.slice().reverse().map(([d,w])=>{const L=D.filter(x=>x.date==d);const seg=[1,2,3].map(t=>{const n=L.filter(x=>x.tier==t).length;return n?`<span class="t${t}" style="width:${n/dmax*100}%" title="${TN[t]} ${n}건"></span>`:""}).join("");return `<div class="day"><span>${d} (${w})</span><div class="bar">${seg}</div><b>${L.length}</b></div>`}).join("");
+
+const topL=D.filter(d=>d.tier==1).sort((a,b)=>b.pub.slice(0,10).localeCompare(a.pub.slice(0,10))||b.hits-a.hits).slice(0,6);
+$("top").innerHTML=topL.map(d=>`<li><button data-open="${d.id}">${esc(d.one)}</button> <span class="note">${esc(d.date)} ${esc(hm(d.pub))} · ${esc(d.dept)}</span></li>`).join("");
+
+const match=d=>(st.t==0||d.tier==st.t)&&(!st.r||d.reg.includes(st.r))&&(!st.q||(d.title+d.dept+d.one+d.sum.join(" ")+d.reg.join(" ")).toLowerCase().includes(st.q));
+let shown=[];
+const render=()=>{
+ shown=[];let h="";
+ for(const [d,w] of DAYS){
+  const L=D.filter(x=>x.date==d&&match(x)).sort((a,b)=>a.tier-b.tier||b.pub.localeCompare(a.pub));
+  if(!L.length)continue;
+  shown.push(...L);
+  h+=`<h2 id="d${d.replace("/","")}">${+d.split("/")[0]}월 ${+d.split("/")[1]}일 (${w})<small>${L.length}건</small></h2>`+L.map(x=>`<button class="card c${x.tier}" data-open="${x.id}">
+   <div><div class="meta"><span class="tag" style="background:${TC[x.tier]}">${TN[x.tier]}</span><span class="tm">게시 ${esc(hm(x.pub))}</span>${x.emb&&x.emb!="배포 즉시"?`<span>보도 ${esc(x.emb)}</span>`:""}<span>${esc(x.dept)}</span><span>첨부 ${x.files.length}</span>${SRC[x.src]?`<span>${SRC[x.src]}</span>`:""}</div>
+   <div class="ttl">${esc(x.title)}</div>
+   ${x.tier==3?`<div class="meta">${esc(x.one)}</div>`:`<p class="one">${esc(x.one)}</p>`}
+   <div class="regs">${x.reg.map(r=>`<span>${esc(r)}</span>`).join("")}</div></div>
+   <div class="side"><b>${x.hits}</b>회 언급</div></button>`).join("");
+ }
+ $("feed").innerHTML=h||`<p class="empty">조건에 맞는 자료가 없습니다.</p>`;
+ $("cnt").textContent=`${shown.length}건 표시`;
+ document.querySelectorAll(".map button").forEach(b=>b.classList.toggle("on",b.dataset.r==st.r));
+ $("clr").hidden=!st.r;if(st.r)$("clr").textContent=`${st.r} 필터 해제`;
+};
+
+const RX=/전북|전라북도|전주|군산|익산|정읍|남원|김제|완주|진안|무주|장수|임실|순창|고창|부안/g;
+let cur=-1;
+const open=id=>{
+ const d=D.find(x=>x.id==id);if(!d)return;
+ cur=shown.findIndex(x=>x.id==id);
+ $("dm").textContent=`${d.date} ${hm(d.pub)} 게시 · ${d.dept} · ${TN[d.tier]} · 본문 언급 ${d.hits}회`;
+ $("dt").textContent=d.title;
+ const sum=d.sum.length?d.sum:[d.one];
+ $("db").innerHTML=`<h4>게시·보도 시각</h4><dl class="tms"><dt>정책브리핑 게시</dt><dd>${esc(d.pub.slice(0,10).replace(/-/g,"."))} ${esc(hm(d.pub))}</dd><dt>보도시점</dt><dd>${esc(d.emb||"표기 없음")}</dd><dt>배포</dt><dd>${esc(d.dist||"표기 없음")}</dd></dl>
+ <h4>전북 관련 요약${SRC[d.src]?` <span class="note">(${SRC[d.src]})</span>`:""}</h4><p style="margin:0 0 6px;font-weight:600">${esc(d.one)}</p><ul>${sum.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+ <h4>관련 시군</h4><div class="regs">${d.reg.map(r=>`<span>${esc(r)}</span>`).join("")}</div>
+ <h4>본문 속 키워드 문장</h4>${d.sn.map(s=>`<div class="sn">${esc(s).replace(RX,m=>`<mark>${m}</mark>`)}</div>`).join("")||'<p class="note">본문 변환본에서 문장을 찾지 못했습니다.</p>'}
+ <h4>첨부 자료 ${d.files.length}건</h4><div class="files"><ul>${d.files.map(f=>`<li><span class="fn">${esc(f.n)}</span><span><a href="${esc(f.v)}" target="_blank" rel="noopener">바로보기</a><a href="${esc(f.d)}" target="_blank" rel="noopener">내려받기</a></span></li>`).join("")||'<li>첨부 없음</li>'}</ul></div>
+ <h4>원문</h4><a class="go" href="${esc(d.url)}" target="_blank" rel="noopener">정책브리핑에서 원문 보기</a><div class="url">${esc(d.url)}</div>`;
+ $("prev").disabled=cur<=0;$("next").disabled=cur<0||cur>=shown.length-1;
+ if(!$("dlg").open)$("dlg").showModal();
+ $("db").scrollTop=0;$("dlg").scrollTop=0;
+ if(location.hash!="#r"+id)history.replaceState(null,"","#r"+id);
+};
+const close=()=>{$("dlg").close()};
+$("dlg").addEventListener("close",()=>{if(location.hash)history.replaceState(null,"",location.pathname+location.search)});
+$("dlg").addEventListener("click",e=>{if(e.target==$("dlg"))close()});
+$("close").onclick=close;
+$("prev").onclick=()=>cur>0&&open(shown[cur-1].id);
+$("next").onclick=()=>cur<shown.length-1&&open(shown[cur+1].id);
+$("dlg").addEventListener("keydown",e=>{if(e.key=="ArrowLeft")$("prev").click();if(e.key=="ArrowRight")$("next").click()});
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){open(o.dataset.open);return}
+ const m=e.target.closest(".map button");if(m){st.r=st.r==m.dataset.r?null:m.dataset.r;render();$("feed").scrollIntoView({behavior:"smooth"})}});
+document.querySelectorAll(".chip[data-t]").forEach(b=>b.onclick=()=>{st.t=+b.dataset.t;document.querySelectorAll(".chip[data-t]").forEach(x=>x.setAttribute("aria-pressed",x==b));render()});
+$("q").addEventListener("input",e=>{st.q=e.target.value.trim().toLowerCase();render()});
+$("clr").onclick=()=>{st.r=null;render()};
+render();
+const fromHash=()=>{const m=location.hash.match(/^#r(\d+)$/);if(m)open(m[1])};
+addEventListener("hashchange",fromHash);fromHash();
+}
+</script>
+</body>
+</html>
