@@ -13,6 +13,9 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import extract  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 BASE = "https://www.korea.kr"
@@ -278,15 +281,10 @@ def summarize_ai(item, body):
     return None
 
 
-def summarize_plain(item, reg, hits, sn, body=""):
-    """요약 키가 없을 때: 키워드가 든 본문 문장을 그대로 뽑는다."""
-    title_hit = bool(re.search(ANY, item["title"]))
-    tier = 1 if title_hit else (2 if hits >= 3 else 3)
-    b = re.sub(r"\s+", " ", body)
-    sents = [s.strip() + "다." for s in re.split(r"다\.\s", b) if re.search(ANY, s) and 20 < len(s) < 400]
-    sents = [s for s in sents if "보도시점" not in s and "배포" not in s[:40]] or [x.strip("…").strip() for x in sn]
-    one = item["title"] if title_hit else (sents[0] if sents else item["title"])
-    return {"relevant": True, "tier": tier, "one": one[:100], "sum": [s[:220] for s in sents[:3]], "reg": reg}
+def summarize_plain(item, reg, body):
+    """요약 키가 없을 때: 부제와 전북이 나오는 원문 문장을 골라 옮긴다(scripts/extract.py)."""
+    r = extract.extract(item["title"], body, ANY, reg)
+    return {"relevant": True, "tier": r["tier"], "one": r["one"], "sum": r["sum"], "reg": reg, "sub": r["sub"]}
 
 
 def process(nid, meta):
@@ -303,12 +301,12 @@ def process(nid, meta):
     s = summarize_ai(base, v["body"])
     src = "ai"
     if s is None:
-        s, src = summarize_plain(base, reg, hits, sn, v["body"]), "auto"
+        s, src = summarize_plain(base, reg, v["body"]), "auto"
     if not s.get("relevant", True):
         return nid, base, False
     base.update({"tier": s["tier"], "one": s["one"], "sum": s["sum"],
                  "reg": [r for r in REGIONS if r in (s["reg"] or reg)], "sn": sn, "hits": hits,
-                 "files": v["files"], "src": src,
+                 "files": v["files"], "src": src, "sub": s.get("sub") or extract.subtitles(v["body"], v["title"] or meta.get("title", "")),
                  "url": f"{BASE}/briefing/pressReleaseView.do?newsId={nid}"})
     return nid, base, True
 
