@@ -2,7 +2,8 @@ name: 매일 아침 전북 브리핑 갱신
 
 on:
   schedule:
-    - cron: "30 23 * * *"   # 매일 08:30 KST (GitHub 예약 실행은 수십 분 늦어질 수 있음)
+    - cron: "0 23 * * *"    # 매일 08:00 KST (GitHub 예약 실행은 수십 분 늦어질 수 있음)
+    - cron: "35 23 * * *"   # 08:35 KST 한 번 더: 앞 실행이 korea.kr 접속에 실패했거나 늦게 올라온 자료를 채운다
   workflow_dispatch:         # Actions 탭에서 수동 실행
     inputs:
       test_ids:
@@ -38,7 +39,13 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TZ: Asia/Seoul
-        run: python scripts/collect.py
+        # GitHub 서버에 따라 korea.kr 응답이 막히는 일이 있어, 실패하면 3분 쉬고 최대 3번 다시 시도
+        run: |
+          for i in 1 2 3 4; do
+            python scripts/collect.py && exit 0
+            echo "수집 실패 ($i회), 3분 뒤 다시 시도"; sleep 180
+          done
+          exit 1
       - name: 페이지 생성
         if: ${{ inputs.test_ids == '' || github.event_name != 'workflow_dispatch' }}
         run: python scripts/build.py
