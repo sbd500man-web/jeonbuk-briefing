@@ -313,7 +313,27 @@ def process(nid, meta):
     return nid, base, True
 
 
+def test(ids):
+    """저장하지 않고, 지정한 자료를 Claude로 요약해 결과만 로그에 찍는다."""
+    print("ANTHROPIC_API_KEY:", "있음" if os.environ.get("ANTHROPIC_API_KEY") else "없음")
+    ok = 0
+    for nid in ids:
+        v = fetch_view(nid)
+        if not v:
+            print(nid, "본문을 가져오지 못함")
+            continue
+        s = summarize_ai({"id": nid, "title": v["title"], "dept": v["dept"]}, v["body"])
+        print(f"\n=== {nid} {v['title']}")
+        print(f"게시 {v['pub']} / 보도 {v['emb'] or '-'} / 배포 {v['dist'] or '-'}")
+        print(json.dumps(s, ensure_ascii=False, indent=1) if s else "요약 실패(위 오류 참고)")
+        ok += bool(s)
+    print(f"\n요약 성공 {ok}/{len(ids)}")
+    sys.exit(0 if ok == len(ids) else 1)
+
+
 def main():
+    if os.environ.get("TEST_IDS", "").strip():
+        test([x.strip() for x in os.environ["TEST_IDS"].split(",") if x.strip()])
     now = datetime.now(KST)
     start = (now - timedelta(days=LOOKBACK_DAYS)).strftime("%Y-%m-%d")
     end = now.strftime("%Y-%m-%d")

@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "30 23 * * *"   # 매일 08:30 KST (GitHub 예약 실행은 수십 분 늦어질 수 있음)
   workflow_dispatch:         # Actions 탭에서 수동 실행
+    inputs:
+      test_ids:
+        description: "요약 시험용 보도자료 번호(쉼표로 구분). 비워 두면 평소처럼 수집·갱신"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -22,14 +27,23 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install anthropic
+      - name: 요약 시험(저장 안 함)
+        if: ${{ inputs.test_ids != '' && github.event_name == 'workflow_dispatch' }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TEST_IDS: ${{ inputs.test_ids }}
+        run: python scripts/collect.py
       - name: 보도자료 수집·요약
+        if: ${{ inputs.test_ids == '' || github.event_name != 'workflow_dispatch' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TZ: Asia/Seoul
         run: python scripts/collect.py
       - name: 페이지 생성
+        if: ${{ inputs.test_ids == '' || github.event_name != 'workflow_dispatch' }}
         run: python scripts/build.py
       - name: 변경 사항 저장
+        if: ${{ inputs.test_ids == '' || github.event_name != 'workflow_dispatch' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
