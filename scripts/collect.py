@@ -87,6 +87,7 @@ def list_ids(start, end):
         h = get(url.format(p))
         lis = re.findall(r'<li>\s*<a href="/briefing/pressReleaseView\.do\?newsId=(\d+)[^"]*">(.*?)</a>\s*</li>', h, re.S)
         new = 0
+        page_dates = []
         for nid, body in lis:
             if nid in out:
                 continue
@@ -94,6 +95,8 @@ def list_ids(start, end):
             t = re.search(r"<strong>(.*?)</strong>", body, re.S)
             spans = re.findall(r"<span>([^<]*)</span>", body)
             d = re.search(r"(\d{4})\.(\d{2})\.(\d{2})", body)
+            if d:
+                page_dates.append("-".join(d.groups()))
             out[nid] = {
                 "title": html.unescape(t.group(1).strip()) if t else "",
                 "date": "-".join(d.groups()) if d else "",
@@ -101,9 +104,8 @@ def list_ids(start, end):
             }
         if not new:
             break
-        # 목록은 최신순: 페이지 끝 날짜가 시작일보다 이르면 멈춘다
-        dates = [v["date"] for v in out.values() if v["date"]]
-        if dates and min(dates) < start:
+        # 목록은 최신순: 한 페이지가 통째로 시작일보다 이르면 멈춘다(날짜가 튀는 자료가 섞여 있음)
+        if page_dates and sorted(page_dates)[len(page_dates) // 2] < start:
             break
         time.sleep(0.3)
     return out
@@ -271,14 +273,20 @@ def summarize_ai(item, body):
         print("claude connection error", item["id"], e, file=sys.stderr)
     except (StopIteration, json.JSONDecodeError) as e:
         print("claude parse error", item["id"], e, file=sys.stderr)
+    except Exception as e:  # SDK 버전 차이 등 예상 못 한 오류: 발췌로 대신하고 수집은 계속한다
+        print("claude unexpected error", item["id"], repr(e), file=sys.stderr)
     return None
 
 
-def summarize_plain(item, reg, hits, sn):
+def summarize_plain(item, reg, hits, sn, body=""):
+    """요약 키가 없을 때: 키워드가 든 본문 문장을 그대로 뽑는다."""
     title_hit = bool(re.search(ANY, item["title"]))
     tier = 1 if title_hit else (2 if hits >= 3 else 3)
-    first = sn[0].strip("…").strip() if sn else item["title"]
-    return {"relevant": True, "tier": tier, "one": first[:90], "sum": [s.strip("…").strip() for s in sn[:3]], "reg": reg}
+    b = re.sub(r"\s+", " ", body)
+    sents = [s.strip() + "다." for s in re.split(r"다\.\s", b) if re.search(ANY, s) and 20 < len(s) < 400]
+    sents = [s for s in sents if "보도시점" not in s and "배포" not in s[:40]] or [x.strip("…").strip() for x in sn]
+    one = item["title"] if title_hit else (sents[0] if sents else item["title"])
+    return {"relevant": True, "tier": tier, "one": one[:100], "sum": [s[:220] for s in sents[:3]], "reg": reg}
 
 
 def process(nid, meta):
@@ -295,7 +303,7 @@ def process(nid, meta):
     s = summarize_ai(base, v["body"])
     src = "ai"
     if s is None:
-        s, src = summarize_plain(base, reg, hits, sn), "auto"
+        s, src = summarize_plain(base, reg, hits, sn, v["body"]), "auto"
     if not s.get("relevant", True):
         return nid, base, False
     base.update({"tier": s["tier"], "one": s["one"], "sum": s["sum"],
