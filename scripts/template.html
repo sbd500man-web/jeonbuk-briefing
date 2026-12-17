@@ -187,8 +187,8 @@ const st={t:0,r:null,q:""};
 const cnt=r=>D.filter(d=>d.reg.includes(r)).length;
 const t1=D.filter(d=>d.tier==1).length;
 
-$("headline").textContent=`최근 ${DAYS.length}일 정부 보도자료 ${TOTAL}건 중 ${D.length}건이 전북을 언급했다`;
-$("kick").textContent=`정부 정책브리핑 보도자료 · 전북 키워드 모니터 · ${META.range} · ${META.updatedLabel} 갱신`;
+$("headline").textContent=`${META.short} 정부 보도자료 ${TOTAL}건 중 ${D.length}건이 전북을 언급했다`;
+$("kick").textContent=`정부 정책브리핑 보도자료 · 전북 키워드 모니터 · ${META.updatedLabel} 갱신`;
 const ranked=RG.slice(1).map(r=>[r,cnt(r)]).sort((a,b)=>b[1]-a[1]);
 $("figs").innerHTML=[[TOTAL+"건","검토한 보도자료"],[D.length+"건","전북·시군 언급"],[t1+"건","전북이 주인공"],[ranked[0][0]+" "+ranked[0][1]+"건","가장 많이 나온 시군"]].map(([a,b])=>`<div class="fig"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
 
